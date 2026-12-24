@@ -159,7 +159,17 @@ export function Footer() {
             </a>{" "}
             (Discord: <span className="font-mono text-foreground">greywolfxd</span>)
           </p>
-          <p>Interactive showcase · Seeded items &amp; accounts are demo data.</p>
+          <p>
+            Wish to acquire or build your own system?{" "}
+            <a
+              href="https://wolfbuilds.xyz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary hover:underline"
+            >
+              wolfbuilds.xyz ↗
+            </a>
+          </p>
         </div>
       </div>
     </footer>

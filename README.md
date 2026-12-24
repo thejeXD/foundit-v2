@@ -55,7 +55,7 @@
 - [Local Development](#local-development)
 - [Deployment (Vercel)](#deployment-vercel)
 - [Connecting a Real Backend (Capstone Guide)](#connecting-a-real-backend-capstone-guide)
-- [Credits & Contact](#credits--contact)
+- [License & Credits](#license--credits)
 
 ---
 
@@ -202,7 +202,7 @@ npm run dev
 | --- | --- | --- |
 | `npm run dev` | `next dev` | Starts the Next.js development server with Turbopack |
 | `npm run lint` | `eslint` | Runs ESLint across TypeScript, React 19, and Next.js rules |
-| `npm run build` | `next build` | Type-checks and builds the optimized production bundle (21 routes) |
+| `npm run build` | `next build` | Type-checks and builds the optimized production bundle (27 routes) |
 | `npm run start` | `next start` | Serves the production build locally |
 
 ---
@@ -231,11 +231,12 @@ If you're a student or developer using Retrieve as a blueprint for a live multi-
 
 Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
 
-**Created & Modernized by [Wvlf (`thejeXD`)](https://github.com/thejeXD)**
+> **Want to acquire this system or have your own custom version built?**
+> Whether you represent a **school, university, organization, office, or venue** — or want a tailored full-stack web system built for your needs (custom branding, live PostgreSQL/Supabase backend, SSO, and dedicated deployment) — visit **[https://wolfbuilds.xyz/](https://wolfbuilds.xyz/)** or reach out on Discord (**`greywolfxd`**).
 
-Working on your own capstone project or need a custom web app, full-stack architecture, or UI overhaul? Feel free to reach out:
+**Created & Modernized by [WolfBuilds (`thejeXD`)](https://wolfbuilds.xyz/)**
 
-- **Portfolio:** [wolfbuilds.xyz](https://wolfbuilds.xyz/)
+- **Acquire / Custom Systems:** [https://wolfbuilds.xyz/](https://wolfbuilds.xyz/)
 - **Discord:** `greywolfxd`
 - **GitHub:** [@thejeXD](https://github.com/thejeXD)
 - **Original 2nd-Year Mini-System (V1):** [thejeXD/founditweb](https://github.com/thejeXD/founditweb)

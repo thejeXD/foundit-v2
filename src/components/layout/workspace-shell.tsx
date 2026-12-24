@@ -326,6 +326,34 @@ export function WorkspaceShell({
               children
             )}
           </main>
+
+          <footer className="border-t border-border bg-surface/60 px-4 py-3 text-xs text-muted-foreground sm:px-6 lg:px-8">
+            <div className="flex flex-col items-center justify-between gap-1.5 sm:flex-row">
+              <span>
+                © {new Date().getFullYear()} Retrieve · Built by{" "}
+                <a
+                  href="https://wolfbuilds.xyz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-foreground hover:text-primary transition-colors"
+                >
+                  WolfBuilds
+                </a>
+              </span>
+              <span>
+                Wish to acquire or deploy your own system?{" "}
+                <a
+                  href="https://wolfbuilds.xyz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  wolfbuilds.xyz ↗
+                </a>{" "}
+                · Discord: <span className="font-mono text-foreground">greywolfxd</span>
+              </span>
+            </div>
+          </footer>
         </div>
       </div>
     </div>
