@@ -33,6 +33,9 @@
     <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
     <img src="https://img.shields.io/badge/Zod-v4-3e67b1?logo=zod&logoColor=white" alt="Zod v4" />
     <img src="https://img.shields.io/badge/Mode-Interactive_Showcase-2563eb" alt="Interactive Showcase" />
+    <a href="./LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-f4c430" alt="MIT License" />
+    </a>
   </p>
 </div>
 
@@ -224,7 +227,9 @@ If you're a student or developer using Retrieve as a blueprint for a live multi-
 
 ---
 
-## Credits & Contact
+## License & Credits
+
+Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
 
 **Created & Modernized by [Wvlf (`thejeXD`)](https://github.com/thejeXD)**
 
