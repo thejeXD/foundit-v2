@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import { DemoBar } from "@/components/layout/demo-bar";
 import { Navbar } from "@/components/layout/navbar";
 import { Badge, Button, Card } from "@/components/ui/primitives";
+import { WorkspaceSkeleton } from "@/components/ui/skeletons";
 import { useRetrieveStore } from "@/context/store-context";
 import { cn, getInitials } from "@/lib/utils";
 
@@ -112,10 +113,10 @@ export function WorkspaceShell({
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
                   className={cn(
-                    "flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    "flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.98]",
                     active
-                      ? "bg-primary/10 text-primary dark:bg-blue-500/15 dark:text-blue-400"
-                      : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground"
+                      ? "bg-primary/10 text-primary shadow-2xs dark:bg-blue-500/15 dark:text-blue-400"
+                      : "text-muted-foreground hover:bg-surface-subtle hover:text-foreground hover:translate-x-0.5"
                   )}
                 >
                   <span className="flex items-center gap-2.5">
@@ -265,14 +266,7 @@ export function WorkspaceShell({
 
           <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
             {!hydrated ? (
-              <div className="space-y-4 animate-pulse">
-                <div className="h-8 w-56 rounded-lg bg-surface-subtle" />
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="h-28 rounded-xl bg-surface-subtle" />
-                  <div className="h-28 rounded-xl bg-surface-subtle" />
-                  <div className="h-28 rounded-xl bg-surface-subtle" />
-                </div>
-              </div>
+              <WorkspaceSkeleton />
             ) : !isAuthorized ? (
               <Card className="mx-auto my-12 max-w-lg p-8 text-center">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">

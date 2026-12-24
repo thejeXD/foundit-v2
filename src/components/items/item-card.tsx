@@ -78,7 +78,7 @@ export function ItemCard({
     return (
       <Link
         href={`/items/${item.id}`}
-        className="group flex flex-col sm:flex-row items-stretch sm:items-center gap-4 rounded-xl border border-border bg-surface p-3.5 transition-all hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-sm"
+        className="group flex flex-col sm:flex-row items-stretch sm:items-center gap-4 rounded-xl border border-border bg-surface p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md hover:shadow-blue-500/10 active:scale-[0.99]"
       >
         <div className="relative h-36 sm:h-24 sm:w-32 shrink-0 overflow-hidden rounded-lg bg-surface-subtle">
           {item.imageUrl ? (
@@ -137,7 +137,7 @@ export function ItemCard({
     <Link
       href={`/items/${item.id}`}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-md"
+        "group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-200 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-black/40 active:scale-[0.99]"
       )}
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-subtle">

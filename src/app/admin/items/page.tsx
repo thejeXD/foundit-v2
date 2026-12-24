@@ -20,9 +20,9 @@ import {
   Card,
   Input,
   Modal,
-  Select,
   Textarea,
 } from "@/components/ui/primitives";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useRetrieveStore } from "@/context/store-context";
 import { CAMPUS_LOCATIONS, ITEM_CATEGORIES } from "@/lib/constants";
 import { Item } from "@/types/retrieve";
@@ -117,24 +117,26 @@ export default function AdminItemsPage() {
                 className="pl-9"
               />
             </div>
-            <Select
+            <CustomSelect
               value={typeFilter}
-              onChange={(e) => setTypeFilter(e.target.value)}
-            >
-              <option value="all">All Types</option>
-              <option value="found">Found</option>
-              <option value="lost">Lost</option>
-            </Select>
-            <Select
+              onChange={setTypeFilter}
+              options={[
+                { value: "all", label: "All Types" },
+                { value: "found", label: "Found" },
+                { value: "lost", label: "Lost" },
+              ]}
+            />
+            <CustomSelect
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-            >
-              <option value="all">All Statuses</option>
-              <option value="active">Active</option>
-              <option value="claimed">Claim Pending</option>
-              <option value="resolved">Returned</option>
-              <option value="archived">Archived</option>
-            </Select>
+              onChange={setStatusFilter}
+              options={[
+                { value: "all", label: "All Statuses" },
+                { value: "active", label: "Active" },
+                { value: "claimed", label: "Claim Pending" },
+                { value: "resolved", label: "Returned" },
+                { value: "archived", label: "Archived" },
+              ]}
+            />
           </div>
         </Card>
 
@@ -285,42 +287,33 @@ export default function AdminItemsPage() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label className="block text-sm font-medium mb-1">Category</label>
-              <Select
+              <CustomSelect
                 value={editCategory}
-                onChange={(e) => setEditCategory(e.target.value)}
-              >
-                {ITEM_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </Select>
+                onChange={setEditCategory}
+                options={ITEM_CATEGORIES.map((c) => ({ value: c, label: c }))}
+              />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Location</label>
-              <Select
+              <CustomSelect
                 value={editLocation}
-                onChange={(e) => setEditLocation(e.target.value)}
-              >
-                {CAMPUS_LOCATIONS.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </Select>
+                onChange={setEditLocation}
+                options={CAMPUS_LOCATIONS.map((l) => ({ value: l, label: l }))}
+              />
             </div>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Status</label>
-            <Select
+            <CustomSelect
               value={editStatus}
-              onChange={(e) => setEditStatus(e.target.value as Item["status"])}
-            >
-              <option value="active">Active</option>
-              <option value="claimed">Claim Pending</option>
-              <option value="resolved">Returned</option>
-              <option value="archived">Archived</option>
-            </Select>
+              onChange={(val) => setEditStatus(val as Item["status"])}
+              options={[
+                { value: "active", label: "Active" },
+                { value: "claimed", label: "Claim Pending" },
+                { value: "resolved", label: "Returned" },
+                { value: "archived", label: "Archived" },
+              ]}
+            />
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Description</label>

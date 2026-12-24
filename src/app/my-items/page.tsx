@@ -21,9 +21,9 @@ import {
   EmptyState,
   Input,
   Modal,
-  Select,
   Textarea,
 } from "@/components/ui/primitives";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useRetrieveStore } from "@/context/store-context";
 import { CAMPUS_LOCATIONS, ITEM_CATEGORIES } from "@/lib/constants";
 import { Item, ItemStatus } from "@/types/retrieve";
@@ -266,31 +266,21 @@ export default function MyItemsPage() {
               <label className="block text-sm font-medium text-foreground mb-1">
                 Category
               </label>
-              <Select
+              <CustomSelect
                 value={editCategory}
-                onChange={(e) => setEditCategory(e.target.value)}
-              >
-                {ITEM_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </Select>
+                onChange={setEditCategory}
+                options={ITEM_CATEGORIES.map((c) => ({ value: c, label: c }))}
+              />
             </div>
             <div>
               <label className="block text-sm font-medium text-foreground mb-1">
                 Location
               </label>
-              <Select
+              <CustomSelect
                 value={editLocation}
-                onChange={(e) => setEditLocation(e.target.value)}
-              >
-                {CAMPUS_LOCATIONS.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </Select>
+                onChange={setEditLocation}
+                options={CAMPUS_LOCATIONS.map((l) => ({ value: l, label: l }))}
+              />
             </div>
           </div>
           <div>

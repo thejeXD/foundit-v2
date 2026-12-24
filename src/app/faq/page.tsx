@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { PublicLayout } from "@/components/layout/public-layout";
 import { Badge, Card } from "@/components/ui/primitives";
@@ -66,11 +67,21 @@ export default function FaqPage() {
                     )}
                   />
                 </button>
-                {open && (
-                  <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-                    {item.a}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+                        {item.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </Card>
             );
           })}

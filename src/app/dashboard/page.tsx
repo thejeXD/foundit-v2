@@ -93,7 +93,7 @@ export default function DashboardPage() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Card className="p-5">
+          <Card interactive className="p-5">
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium text-muted-foreground">
                 My Lost Reports
@@ -111,7 +111,7 @@ export default function DashboardPage() {
             </Link>
           </Card>
 
-          <Card className="p-5">
+          <Card interactive className="p-5">
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium text-muted-foreground">
                 My Found Reports
@@ -129,7 +129,7 @@ export default function DashboardPage() {
             </Link>
           </Card>
 
-          <Card className="p-5">
+          <Card interactive className="p-5">
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium text-muted-foreground">
                 Active Claims
@@ -147,7 +147,7 @@ export default function DashboardPage() {
             </Link>
           </Card>
 
-          <Card className="p-5">
+          <Card interactive className="p-5">
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium text-muted-foreground">
                 Unread Inbox Alerts
@@ -201,7 +201,7 @@ export default function DashboardPage() {
                   <Link
                     key={item.id}
                     href={`/items/${item.id}`}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-border p-3.5 hover:border-blue-300 dark:hover:border-blue-800 transition-colors"
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-border p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-surface-subtle/40 hover:shadow-xs dark:hover:border-blue-800 active:scale-[0.99]"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -223,7 +223,7 @@ export default function DashboardPage() {
                         {item.location} · {formatRelativeDate(item.occurredAt)}
                       </p>
                     </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-1 group-hover:text-primary" />
                   </Link>
                 ))
               )}

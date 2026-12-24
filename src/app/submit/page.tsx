@@ -3,7 +3,7 @@
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
@@ -19,9 +19,10 @@ import {
   Button,
   Card,
   Input,
-  Select,
   Textarea,
 } from "@/components/ui/primitives";
+import { CustomSelect } from "@/components/ui/custom-select";
+import { CustomDateTimePicker } from "@/components/ui/custom-datetime-picker";
 import { useRetrieveStore } from "@/context/store-context";
 import {
   CAMPUS_LOCATIONS,
@@ -54,6 +55,7 @@ function SubmitItemForm() {
 
   const {
     register,
+    control,
     handleSubmit,
     watch,
     setValue,
@@ -268,14 +270,18 @@ function SubmitItemForm() {
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Category *
               </label>
-              <Select {...register("category")}>
-                <option value="">Select category...</option>
-                {ITEM_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </Select>
+              <Controller
+                control={control}
+                name="category"
+                render={({ field }) => (
+                  <CustomSelect
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder="Select category..."
+                    options={ITEM_CATEGORIES.map((c) => ({ value: c, label: c }))}
+                  />
+                )}
+              />
               {errors.category && (
                 <p className="mt-1 text-xs text-rose-600">
                   {errors.category.message}
@@ -287,7 +293,16 @@ function SubmitItemForm() {
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Date &amp; Time {selectedType === "lost" ? "Lost" : "Found"} *
               </label>
-              <Input type="datetime-local" {...register("occurredAt")} />
+              <Controller
+                control={control}
+                name="occurredAt"
+                render={({ field }) => (
+                  <CustomDateTimePicker
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
+                )}
+              />
               {errors.occurredAt && (
                 <p className="mt-1 text-xs text-rose-600">
                   {errors.occurredAt.message}
@@ -318,14 +333,18 @@ function SubmitItemForm() {
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Campus Zone / Building *
               </label>
-              <Select {...register("location")}>
-                <option value="">Select location...</option>
-                {CAMPUS_LOCATIONS.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </Select>
+              <Controller
+                control={control}
+                name="location"
+                render={({ field }) => (
+                  <CustomSelect
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder="Select location..."
+                    options={CAMPUS_LOCATIONS.map((l) => ({ value: l, label: l }))}
+                  />
+                )}
+              />
               {errors.location && (
                 <p className="mt-1 text-xs text-rose-600">
                   {errors.location.message}
@@ -359,13 +378,20 @@ function SubmitItemForm() {
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Preferred Contact &amp; Handover Mode *
               </label>
-              <Select {...register("contactPreference")}>
-                {CONTACT_PREFERENCES.map((cp) => (
-                  <option key={cp.value} value={cp.value}>
-                    {cp.label}
-                  </option>
-                ))}
-              </Select>
+              <Controller
+                control={control}
+                name="contactPreference"
+                render={({ field }) => (
+                  <CustomSelect
+                    value={field.value}
+                    onChange={field.onChange}
+                    options={CONTACT_PREFERENCES.map((cp) => ({
+                      value: cp.value,
+                      label: cp.label,
+                    }))}
+                  />
+                )}
+              />
             </div>
           </div>
 

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowLeft,
@@ -29,9 +29,9 @@ import {
   Card,
   Input,
   Modal,
-  Select,
   Textarea,
 } from "@/components/ui/primitives";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useRetrieveStore } from "@/context/store-context";
 import { REPORT_REASONS } from "@/lib/constants";
 import {
@@ -488,14 +488,18 @@ export default function ItemDetailPage() {
             <label className="block text-sm font-medium text-foreground mb-1.5">
               Reason *
             </label>
-            <Select {...reportForm.register("reason")}>
-              <option value="">Select a reason...</option>
-              {REPORT_REASONS.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </Select>
+            <Controller
+              control={reportForm.control}
+              name="reason"
+              render={({ field }) => (
+                <CustomSelect
+                  value={field.value}
+                  onChange={field.onChange}
+                  placeholder="Select a reason..."
+                  options={REPORT_REASONS.map((r) => ({ value: r, label: r }))}
+                />
+              )}
+            />
             {reportForm.formState.errors.reason && (
               <p className="mt-1 text-xs text-rose-600">
                 {reportForm.formState.errors.reason.message}

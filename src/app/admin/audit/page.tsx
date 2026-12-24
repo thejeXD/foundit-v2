@@ -8,8 +8,8 @@ import {
   Card,
   EmptyState,
   Input,
-  Select,
 } from "@/components/ui/primitives";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useRetrieveStore } from "@/context/store-context";
 import { formatDateTime } from "@/lib/utils";
 
@@ -56,25 +56,27 @@ export default function AdminAuditPage() {
                 className="pl-9"
               />
             </div>
-            <Select
+            <CustomSelect
               value={scope}
-              onChange={(e) => setScope(e.target.value as "all" | "admin" | "user")}
-            >
-              <option value="all">All Scopes</option>
-              <option value="admin">Admin &amp; Staff Only</option>
-              <option value="user">User Activity Only</option>
-            </Select>
-            <Select
+              onChange={(val) => setScope(val as "all" | "admin" | "user")}
+              options={[
+                { value: "all", label: "All Scopes" },
+                { value: "admin", label: "Admin & Staff Only" },
+                { value: "user", label: "User Activity Only" },
+              ]}
+            />
+            <CustomSelect
               value={targetType}
-              onChange={(e) => setTargetType(e.target.value)}
-            >
-              <option value="all">All Entities</option>
-              <option value="item">Items</option>
-              <option value="claim">Claims</option>
-              <option value="report">Reports</option>
-              <option value="user">Users</option>
-              <option value="auth">Auth</option>
-            </Select>
+              onChange={setTargetType}
+              options={[
+                { value: "all", label: "All Entities" },
+                { value: "item", label: "Items" },
+                { value: "claim", label: "Claims" },
+                { value: "report", label: "Reports" },
+                { value: "user", label: "Users" },
+                { value: "auth", label: "Auth" },
+              ]}
+            />
           </div>
         </Card>
 

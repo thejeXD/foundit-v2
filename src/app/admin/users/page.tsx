@@ -18,9 +18,9 @@ import {
   Card,
   Input,
   Modal,
-  Select,
   Textarea,
 } from "@/components/ui/primitives";
+import { CustomSelect } from "@/components/ui/custom-select";
 import { useRetrieveStore } from "@/context/store-context";
 import { AccountStatus, User, UserRole } from "@/types/retrieve";
 import { formatRelativeDate } from "@/lib/utils";
@@ -131,15 +131,16 @@ export default function AdminUsersPage() {
                 className="pl-9"
               />
             </div>
-            <Select
+            <CustomSelect
               value={roleFilter}
-              onChange={(e) => setRoleFilter(e.target.value)}
-            >
-              <option value="all">All Roles</option>
-              <option value="user">Regular Users</option>
-              <option value="staff">Staff Officers</option>
-              <option value="admin">Administrators</option>
-            </Select>
+              onChange={setRoleFilter}
+              options={[
+                { value: "all", label: "All Roles" },
+                { value: "user", label: "Regular Users" },
+                { value: "staff", label: "Staff Officers" },
+                { value: "admin", label: "Administrators" },
+              ]}
+            />
           </div>
         </Card>
 
@@ -310,26 +311,28 @@ export default function AdminUsersPage() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium mb-1">Role</label>
-              <Select
+              <CustomSelect
                 value={editRole}
                 disabled={!isAdmin}
-                onChange={(e) => setEditRole(e.target.value as UserRole)}
-              >
-                <option value="user">Regular User</option>
-                <option value="staff">Staff</option>
-                <option value="admin">Admin</option>
-              </Select>
+                onChange={(val) => setEditRole(val as UserRole)}
+                options={[
+                  { value: "user", label: "Regular User" },
+                  { value: "staff", label: "Staff" },
+                  { value: "admin", label: "Admin" },
+                ]}
+              />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Status</label>
-              <Select
+              <CustomSelect
                 value={editStatus}
-                onChange={(e) => setEditStatus(e.target.value as AccountStatus)}
-              >
-                <option value="active">Active</option>
-                <option value="archived">Archived</option>
-                <option value="suspended">Suspended</option>
-              </Select>
+                onChange={(val) => setEditStatus(val as AccountStatus)}
+                options={[
+                  { value: "active", label: "Active" },
+                  { value: "archived", label: "Archived" },
+                  { value: "suspended", label: "Suspended" },
+                ]}
+              />
             </div>
           </div>
           <div className="flex justify-end gap-2 pt-2">

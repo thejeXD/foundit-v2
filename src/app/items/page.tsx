@@ -17,8 +17,9 @@ import {
   Button,
   EmptyState,
   Input,
-  Select,
 } from "@/components/ui/primitives";
+import { CustomSelect } from "@/components/ui/custom-select";
+import { CatalogGridSkeleton } from "@/components/ui/skeletons";
 import { useRetrieveStore } from "@/context/store-context";
 import { CAMPUS_LOCATIONS, ITEM_CATEGORIES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -27,7 +28,7 @@ const PER_PAGE = 9;
 
 function CatalogContent() {
   const searchParams = useSearchParams();
-  const { state } = useRetrieveStore();
+  const { state, hydrated } = useRetrieveStore();
 
   const initialQuery = searchParams.get("q") ?? "";
   const initialType =
@@ -191,61 +192,57 @@ function CatalogContent() {
           </div>
         </div>
 
-        {/* Secondary Dropdowns */}
+        {/* Secondary Custom Dropdowns */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          <Select
-            aria-label="Filter by category"
+          <CustomSelect
+            ariaLabel="Filter by category"
             value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
+            onChange={(val) => {
+              setCategory(val);
               setPage(1);
             }}
-          >
-            <option value="all">All Categories</option>
-            {ITEM_CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </Select>
+            options={[
+              { value: "all", label: "All Categories" },
+              ...ITEM_CATEGORIES.map((c) => ({ value: c, label: c })),
+            ]}
+          />
 
-          <Select
-            aria-label="Filter by location"
+          <CustomSelect
+            ariaLabel="Filter by location"
             value={location}
-            onChange={(e) => {
-              setLocation(e.target.value);
+            onChange={(val) => {
+              setLocation(val);
               setPage(1);
             }}
-          >
-            <option value="all">All Locations</option>
-            {CAMPUS_LOCATIONS.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </Select>
+            options={[
+              { value: "all", label: "All Locations" },
+              ...CAMPUS_LOCATIONS.map((l) => ({ value: l, label: l })),
+            ]}
+          />
 
-          <Select
-            aria-label="Filter by status"
+          <CustomSelect
+            ariaLabel="Filter by status"
             value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value as "open" | "all" | "resolved");
+            onChange={(val) => {
+              setStatusFilter(val as "open" | "all" | "resolved");
               setPage(1);
             }}
-          >
-            <option value="open">Active &amp; Pending Claims</option>
-            <option value="all">Include Returned Items</option>
-            <option value="resolved">Returned Only</option>
-          </Select>
+            options={[
+              { value: "open", label: "Active & Pending Claims" },
+              { value: "all", label: "Include Returned Items" },
+              { value: "resolved", label: "Returned Only" },
+            ]}
+          />
 
-          <Select
-            aria-label="Sort order"
+          <CustomSelect
+            ariaLabel="Sort order"
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as "newest" | "oldest")}
-          >
-            <option value="newest">Sort: Most Recent</option>
-            <option value="oldest">Sort: Oldest First</option>
-          </Select>
+            onChange={(val) => setSortBy(val as "newest" | "oldest")}
+            options={[
+              { value: "newest", label: "Sort: Most Recent" },
+              { value: "oldest", label: "Sort: Oldest First" },
+            ]}
+          />
         </div>
 
         <div className="flex items-center justify-between pt-1 text-xs text-muted-foreground">
@@ -269,7 +266,9 @@ function CatalogContent() {
 
       {/* Results */}
       <div className="mt-7">
-        {paginated.length === 0 ? (
+        {!hydrated ? (
+          <CatalogGridSkeleton count={6} />
+        ) : paginated.length === 0 ? (
           <EmptyState
             icon={<Search className="h-6 w-6" />}
             title="No matching listings found"
@@ -335,9 +334,8 @@ export default function CatalogPage() {
     <PublicLayout>
       <Suspense
         fallback={
-          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 animate-pulse space-y-6">
-            <div className="h-9 w-64 rounded-lg bg-surface-subtle" />
-            <div className="h-32 rounded-2xl bg-surface-subtle" />
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+            <CatalogGridSkeleton count={6} />
           </div>
         }
       >
