@@ -257,15 +257,24 @@ export default function HomePage() {
             <div className="lg:col-span-2">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-300">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Interactive Showcase · No Database Needed
+                Ready for Schools, Offices &amp; Campuses
               </div>
               <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-                Explore every perspective in one click
+                Explore every role — or deploy it for your organization
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
-                Test the complete Lost &amp; Found lifecycle — submit a listing,
-                file an ownership claim as Maya, verify it at the Staff Desk as
-                Claire, or audit system roles as Admin Devon.
+                Test the full Lost &amp; Found lifecycle right now as User, Staff,
+                or Admin. Want a branded production version for your school,
+                office, or event venue? Reach out via{" "}
+                <a
+                  href="https://wolfbuilds.xyz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-blue-300 underline underline-offset-2 hover:text-white"
+                >
+                  wolfbuilds.xyz
+                </a>{" "}
+                or Discord <span className="font-mono text-white">greywolfxd</span>.
               </p>
             </div>
             <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col">

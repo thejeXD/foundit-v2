@@ -286,24 +286,41 @@ export default function AboutPage() {
           </div>
         </Card>
 
-        {/* Interactive Credits & Capstone Support */}
+        {/* Schools, Organizations & Capstone Deployments */}
         <Card
           interactive
           className="mt-6 border-blue-200/80 bg-blue-50/40 p-6 sm:p-8 dark:border-blue-900/60 dark:bg-blue-950/20"
         >
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Credits &amp; Inquiries
+                For Schools, Organizations &amp; Capstone Teams
               </p>
-              <h2 className="mt-1 text-lg font-bold text-foreground">
-                Crafted by WolfBuilds
+              <h2 className="text-xl font-bold text-foreground">
+                Want Retrieve deployed for your campus or organization?
               </h2>
-              <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-                Working on your own capstone project or need a modern full-stack
-                build, backend integration, or UI overhaul? Feel free to reach
-                out.
+              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                Crafted by <strong>WolfBuilds</strong>. Whether you&apos;re a
+                school, university student affairs desk, corporate office, hotel,
+                or event venue looking for a branded production Lost &amp; Found
+                system (with live PostgreSQL, institutional login, and email
+                alerts) — reach out anytime.
               </p>
+              <div className="flex flex-wrap gap-2 pt-1 text-xs text-muted-foreground">
+                {[
+                  "Custom School/Org Branding",
+                  "Supabase / PostgreSQL Backend",
+                  "Institutional Email & SSO",
+                  "Dedicated Staff Desk Setup",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-border bg-surface px-2.5 py-1 font-medium text-foreground/85"
+                  >
+                    ✓ {tag}
+                  </span>
+                ))}
+              </div>
             </div>
             <div className="flex flex-wrap gap-2.5 shrink-0">
               <a
@@ -312,7 +329,7 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
               >
                 <Button variant="dark" size="sm">
-                  wolfbuilds.xyz
+                  Request via wolfbuilds.xyz
                   <ArrowUpRight className="h-4 w-4" />
                 </Button>
               </a>

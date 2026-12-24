@@ -28,14 +28,14 @@ export function Footer() {
               workflows.
             </p>
 
-            {/* Creator Credits & Capstone Inquiry Box */}
+            {/* Creator Credits & School/Org Inquiry Box */}
             <div className="mt-5 max-w-sm rounded-xl border border-border bg-background/80 p-3.5">
               <p className="text-xs font-semibold text-foreground">
-                Need help with a capstone or custom web app?
+                Want this for your school, organization, or capstone?
               </p>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Built as a portfolio showcase &amp; reference architecture. Reach
-                out anytime for inquiries or custom builds.
+                Available for branded campus &amp; organization deployments with
+                live backend, SSO, and custom zones.
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <a
