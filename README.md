@@ -11,6 +11,8 @@
   </p>
 
   <p>
+    <a href="https://foundit-v2.vercel.app/"><strong>Live Demo ↗</strong></a>
+    &nbsp;•&nbsp;
     <a href="#key-features"><strong>Features</strong></a>
     &nbsp;•&nbsp;
     <a href="#from-2nd-year-mini-system-to-v2"><strong>V1 vs. V2</strong></a>
